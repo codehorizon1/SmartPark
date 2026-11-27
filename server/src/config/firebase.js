@@ -12,9 +12,9 @@ const serviceAccountPath = fileURLToPath(
   new URL("../../config/serviceAccountKey.json", import.meta.url)
 );
 
-const serviceAccount = JSON.parse(
-  readFileSync(serviceAccountPath, "utf8")
-);
+const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT
+  ? JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)
+  : JSON.parse(readFileSync(serviceAccountPath, "utf8"));
 
 const firebaseApp = getApps().length
   ? getApps()[0]
